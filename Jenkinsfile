@@ -62,11 +62,9 @@ pipeline{
 							"""
 							// Create archive that will be stored on S3.
 							sh "tar -zcf diagrams.tgz ${env.OUTPUT_FOLDER}/"
-							// Restart tomcat and neo4j services after updates were made to graph db.
-							sh "sudo service tomcat stop"
+							// Restart neo4j after updates were made to graph db.
 							sh "sudo service neo4j stop"
 							sh "sudo service neo4j start"
-							sh "sudo service tomcat start"
 						}
 					}
 				}
